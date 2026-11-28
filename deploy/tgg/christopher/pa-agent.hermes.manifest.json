@@ -245,6 +245,7 @@
     "deploy/tgg/christopher/systemd/christopher-tgg-report-weekly.service",
     "deploy/tgg/christopher/systemd/christopher-tgg-report-weekly.timer",
     "deploy/tgg/christopher/systemd/christopher-tgg-resolution-recheck.service",
+    "deploy/tgg/christopher/systemd/christopher-tgg-resolution-recheck.service.d/50-tgg-ops-alert.conf",
     "deploy/tgg/christopher/systemd/christopher-tgg-retention-cleanup.service",
     "deploy/tgg/christopher/systemd/christopher-tgg-retention-cleanup.timer",
     "deploy/tgg/christopher/systemd/systems-papercut-labs-tgg-master-sfc-refresh.service.d/pa689-recheck.conf",
