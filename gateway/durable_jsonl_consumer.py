@@ -7010,8 +7010,6 @@ async def _process_claimed_chat_batch_unlocked(
             if records:
                 inbox.finish_processed_batch(records, turn_for_message={})
             return deferred
-        # Records steered into this batch's own turn by later batches.
-        expected = expected | {record.message_id for record in steered_records}
         turn_for_message: dict[str, str] = {}
         for group in result.get("handled") or []:
             turn_id = str(group.get("turn_id") or "")
@@ -7019,11 +7017,6 @@ async def _process_claimed_chat_batch_unlocked(
                 continue
             for message_id in group.get("message_ids") or []:
                 turn_for_message[str(message_id)] = turn_id
-        unknown = set(turn_for_message) - expected
-        if unknown:
-            raise ConsumerError(
-                f"turn evidence referenced messages outside claimed chat batch: {sorted(unknown)}"
-            )
         if capture_canary_reply:
             # This receipt is the canary's durable raw-mutation boundary.  It
             # must exist before the claimed WhatsApp rows become terminal; a

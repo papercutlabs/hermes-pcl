@@ -7060,6 +7060,10 @@ class GatewayRunner:
                     corpus_report=dict(plan.corpus_manifest.get("report") or {}),
                     attempt=attempt_dict,
                     execution_report=execution_report,
+                    # PA-652: the ids _steer_event_into_running_agent steered
+                    # into an already running turn.  Without them the durable
+                    # consumer cannot defer the steered record to that turn.
+                    steered_message_ids=list(ctx.steered_message_ids),
                 )
         except Exception as exc:
             # Capture-mode replay can fail after the guarded adapter has already
